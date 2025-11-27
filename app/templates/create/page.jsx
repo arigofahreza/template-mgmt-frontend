@@ -20,10 +20,34 @@ export default function CreateTemplatePage() {
     }
   }, [router]);
 
-  const handleSubmit = async (formData) => {
+  const handleSubmit = async (formData, files) => {
     try {
       setLoading(true);
-      await api.post('/templates/add', formData);
+      
+      // Create FormData for multipart/form-data
+      const formDataToSend = new FormData();
+      formDataToSend.append('name', formData.name);
+      formDataToSend.append('channel', formData.channel);
+      formDataToSend.append('subject', formData.subject || '');
+      formDataToSend.append('body', formData.body);
+      formDataToSend.append('variables', JSON.stringify(formData.variables));
+      formDataToSend.append('metadatas', JSON.stringify(formData.metadatas));
+      formDataToSend.append('is_active', formData.is_active);
+      formDataToSend.append('created_by', 'admin'); // Get from auth context
+      
+      // Append files
+      if (files && files.length > 0) {
+        files.forEach(file => {
+          formDataToSend.append('files', file);
+        });
+      }
+      
+      await api.post('/templates/add', formDataToSend, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      
       alert('Template created successfully!');
       router.push('/templates');
     } catch (err) {

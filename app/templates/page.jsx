@@ -37,7 +37,7 @@ export default function TemplatesPage() {
   const fetchTemplates = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/templates/get-all');
+      const response = await api.get('/templates/get-all/');
       setTemplates(response.data);
       setError('');
     } catch (err) {
@@ -54,7 +54,7 @@ export default function TemplatesPage() {
     if (searchTerm) {
       filtered = filtered.filter((template) =>
         template.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        template.subject.toLowerCase().includes(searchTerm.toLowerCase())
+        (template.subject && template.subject.toLowerCase().includes(searchTerm.toLowerCase()))
       );
     }
 
@@ -183,6 +183,9 @@ export default function TemplatesPage() {
                         Variables
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Attachments
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Status
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
@@ -244,6 +247,19 @@ export default function TemplatesPage() {
                               </div>
                             ) : (
                               <span className="text-gray-400">No variables</span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
+                          <div className="text-sm text-gray-600">
+                            {template.attachments && template.attachments.length > 0 ? (
+                              <div className="flex items-center gap-1">
+                                <span className="text-gray-400">📎</span>
+                                <span className="font-medium text-gray-700">{template.attachments.length}</span>
+                                <span className="text-gray-500">file{template.attachments.length > 1 ? 's' : ''}</span>
+                              </div>
+                            ) : (
+                              <span className="text-gray-400">No files</span>
                             )}
                           </div>
                         </td>

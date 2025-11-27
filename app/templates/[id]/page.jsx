@@ -30,7 +30,7 @@ export default function TemplateDetailPage() {
   const fetchTemplate = async () => {
     try {
       setLoading(true);
-      const response = await api.get(`/templates/get-one/${id}`);
+      const response = await api.get(`/templates/${id}`);
       setTemplate(response.data);
       setError('');
     } catch (err) {
@@ -40,10 +40,37 @@ export default function TemplateDetailPage() {
     }
   };
 
-  const handleSubmit = async (formData) => {
+  const handleSubmit = async (formData, files, existingAttachments) => {
     try {
       setSaving(true);
-      await api.put(`/templates/update/${id}`, formData);
+      
+      // Create FormData for multipart/form-data
+      const formDataToSend = new FormData();
+      if (formData.name) formDataToSend.append('name', formData.name);
+      if (formData.channel) formDataToSend.append('channel', formData.channel);
+      if (formData.subject) formDataToSend.append('subject', formData.subject);
+      if (formData.body) formDataToSend.append('body', formData.body);
+      formDataToSend.append('variables', JSON.stringify(formData.variables));
+      formDataToSend.append('metadatas', JSON.stringify(formData.metadatas));
+      formDataToSend.append('is_active', formData.is_active);
+      
+      // Check if we should keep existing attachments
+      const keepExisting = existingAttachments && existingAttachments.length > 0;
+      formDataToSend.append('keep_existing_attachments', keepExisting);
+      
+      // Append new files
+      if (files && files.length > 0) {
+        files.forEach(file => {
+          formDataToSend.append('files', file);
+        });
+      }
+      
+      await api.put(`/templates/update/${id}`, formDataToSend, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      
       alert('Template updated successfully!');
       router.push('/templates');
     } catch (err) {

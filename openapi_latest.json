@@ -1,0 +1,864 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "Notification Template Management Service",
+                 "description":  "Notification Template Management Service - FastAPI + PostgreSQL",
+                 "version":  "1.0.0"
+             },
+    "paths":  {
+                  "/api/v1/templates/get-all":  {
+                                                    "get":  {
+                                                                "tags":  [
+                                                                             "templates"
+                                                                         ],
+                                                                "summary":  "Get Templates",
+                                                                "description":  "Get list of notification templates with filters and pagination.",
+                                                                "operationId":  "get_templates_api_v1_templates_get_all_get",
+                                                                "parameters":  [
+                                                                                   {
+                                                                                       "name":  "channel",
+                                                                                       "in":  "query",
+                                                                                       "required":  false,
+                                                                                       "schema":  {
+                                                                                                      "anyOf":  [
+                                                                                                                    {
+                                                                                                                        "type":  "string"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "type":  "null"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                      "description":  "Filter by channel: email, wa, sms",
+                                                                                                      "title":  "Channel"
+                                                                                                  },
+                                                                                       "description":  "Filter by channel: email, wa, sms"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "is_active",
+                                                                                       "in":  "query",
+                                                                                       "required":  false,
+                                                                                       "schema":  {
+                                                                                                      "anyOf":  [
+                                                                                                                    {
+                                                                                                                        "type":  "boolean"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "type":  "null"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                      "description":  "Filter by active status",
+                                                                                                      "title":  "Is Active"
+                                                                                                  },
+                                                                                       "description":  "Filter by active status"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "q",
+                                                                                       "in":  "query",
+                                                                                       "required":  false,
+                                                                                       "schema":  {
+                                                                                                      "anyOf":  [
+                                                                                                                    {
+                                                                                                                        "type":  "string"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "type":  "null"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                      "description":  "Search in name and body",
+                                                                                                      "title":  "Q"
+                                                                                                  },
+                                                                                       "description":  "Search in name and body"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "limit",
+                                                                                       "in":  "query",
+                                                                                       "required":  false,
+                                                                                       "schema":  {
+                                                                                                      "type":  "integer",
+                                                                                                      "maximum":  500,
+                                                                                                      "minimum":  1,
+                                                                                                      "description":  "Maximum number of results",
+                                                                                                      "default":  100,
+                                                                                                      "title":  "Limit"
+                                                                                                  },
+                                                                                       "description":  "Maximum number of results"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "offset",
+                                                                                       "in":  "query",
+                                                                                       "required":  false,
+                                                                                       "schema":  {
+                                                                                                      "type":  "integer",
+                                                                                                      "minimum":  0,
+                                                                                                      "description":  "Number of results to skip",
+                                                                                                      "default":  0,
+                                                                                                      "title":  "Offset"
+                                                                                                  },
+                                                                                       "description":  "Number of results to skip"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "sort",
+                                                                                       "in":  "query",
+                                                                                       "required":  false,
+                                                                                       "schema":  {
+                                                                                                      "type":  "string",
+                                                                                                      "description":  "Sort field (prefix with - for descending)",
+                                                                                                      "default":  "created_at",
+                                                                                                      "title":  "Sort"
+                                                                                                  },
+                                                                                       "description":  "Sort field (prefix with - for descending)"
+                                                                                   }
+                                                                               ],
+                                                                "responses":  {
+                                                                                  "200":  {
+                                                                                              "description":  "Successful Response",
+                                                                                              "content":  {
+                                                                                                              "application/json":  {
+                                                                                                                                       "schema":  {
+                                                                                                                                                      "type":  "array",
+                                                                                                                                                      "items":  {
+                                                                                                                                                                    "$ref":  "#/components/schemas/TemplateList"
+                                                                                                                                                                },
+                                                                                                                                                      "title":  "Response Get Templates Api V1 Templates Get All Get"
+                                                                                                                                                  }
+                                                                                                                                   }
+                                                                                                          }
+                                                                                          },
+                                                                                  "422":  {
+                                                                                              "description":  "Validation Error",
+                                                                                              "content":  {
+                                                                                                              "application/json":  {
+                                                                                                                                       "schema":  {
+                                                                                                                                                      "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                  }
+                                                                                                                                   }
+                                                                                                          }
+                                                                                          }
+                                                                              }
+                                                            }
+                                                },
+                  "/api/v1/templates/count":  {
+                                                  "get":  {
+                                                              "tags":  [
+                                                                           "templates"
+                                                                       ],
+                                                              "summary":  "Count Templates",
+                                                              "description":  "Get count of notification templates with filters.\nIf no channel filter provided, returns count by channel.",
+                                                              "operationId":  "count_templates_api_v1_templates_count_get",
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "channel",
+                                                                                     "in":  "query",
+                                                                                     "required":  false,
+                                                                                     "schema":  {
+                                                                                                    "anyOf":  [
+                                                                                                                  {
+                                                                                                                      "type":  "string"
+                                                                                                                  },
+                                                                                                                  {
+                                                                                                                      "type":  "null"
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                    "description":  "Filter by channel: email, wa, sms",
+                                                                                                    "title":  "Channel"
+                                                                                                },
+                                                                                     "description":  "Filter by channel: email, wa, sms"
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "is_active",
+                                                                                     "in":  "query",
+                                                                                     "required":  false,
+                                                                                     "schema":  {
+                                                                                                    "anyOf":  [
+                                                                                                                  {
+                                                                                                                      "type":  "boolean"
+                                                                                                                  },
+                                                                                                                  {
+                                                                                                                      "type":  "null"
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                    "description":  "Filter by active status",
+                                                                                                    "title":  "Is Active"
+                                                                                                },
+                                                                                     "description":  "Filter by active status"
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "q",
+                                                                                     "in":  "query",
+                                                                                     "required":  false,
+                                                                                     "schema":  {
+                                                                                                    "anyOf":  [
+                                                                                                                  {
+                                                                                                                      "type":  "string"
+                                                                                                                  },
+                                                                                                                  {
+                                                                                                                      "type":  "null"
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                    "description":  "Search in name and body",
+                                                                                                    "title":  "Q"
+                                                                                                },
+                                                                                     "description":  "Search in name and body"
+                                                                                 }
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "Successful Response",
+                                                                                            "content":  {
+                                                                                                            "application/json":  {
+                                                                                                                                     "schema":  {
+                                                                                                                                                    "type":  "object",
+                                                                                                                                                    "additionalProperties":  {
+                                                                                                                                                                                 "type":  "integer"
+                                                                                                                                                                             },
+                                                                                                                                                    "title":  "Response Count Templates Api V1 Templates Count Get"
+                                                                                                                                                }
+                                                                                                                                 }
+                                                                                                        }
+                                                                                        },
+                                                                                "422":  {
+                                                                                            "description":  "Validation Error",
+                                                                                            "content":  {
+                                                                                                            "application/json":  {
+                                                                                                                                     "schema":  {
+                                                                                                                                                    "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                }
+                                                                                                                                 }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          }
+                                              },
+                  "/api/v1/templates/{template_id}":  {
+                                                          "get":  {
+                                                                      "tags":  [
+                                                                                   "templates"
+                                                                               ],
+                                                                      "summary":  "Get Template",
+                                                                      "description":  "Get a specific notification template by ID.",
+                                                                      "operationId":  "get_template_api_v1_templates__template_id__get",
+                                                                      "parameters":  [
+                                                                                         {
+                                                                                             "name":  "template_id",
+                                                                                             "in":  "path",
+                                                                                             "required":  true,
+                                                                                             "schema":  {
+                                                                                                            "type":  "string",
+                                                                                                            "format":  "uuid",
+                                                                                                            "title":  "Template Id"
+                                                                                                        }
+                                                                                         }
+                                                                                     ],
+                                                                      "responses":  {
+                                                                                        "200":  {
+                                                                                                    "description":  "Successful Response",
+                                                                                                    "content":  {
+                                                                                                                    "application/json":  {
+                                                                                                                                             "schema":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/TemplateOut"
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                                }
+                                                                                                },
+                                                                                        "422":  {
+                                                                                                    "description":  "Validation Error",
+                                                                                                    "content":  {
+                                                                                                                    "application/json":  {
+                                                                                                                                             "schema":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                                }
+                                                                                                }
+                                                                                    }
+                                                                  }
+                                                      },
+                  "/api/v1/templates/add":  {
+                                                "post":  {
+                                                             "tags":  [
+                                                                          "templates"
+                                                                      ],
+                                                             "summary":  "Create Template",
+                                                             "description":  "Create a new notification template.",
+                                                             "operationId":  "create_template_api_v1_templates_add_post",
+                                                             "requestBody":  {
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/TemplateCreate"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             },
+                                                                                 "required":  true
+                                                                             },
+                                                             "responses":  {
+                                                                               "201":  {
+                                                                                           "description":  "Successful Response",
+                                                                                           "content":  {
+                                                                                                           "application/json":  {
+                                                                                                                                    "schema":  {
+                                                                                                                                                   "$ref":  "#/components/schemas/TemplateOut"
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                                       }
+                                                                                       },
+                                                                               "422":  {
+                                                                                           "description":  "Validation Error",
+                                                                                           "content":  {
+                                                                                                           "application/json":  {
+                                                                                                                                    "schema":  {
+                                                                                                                                                   "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                                       }
+                                                                                       }
+                                                                           }
+                                                         }
+                                            },
+                  "/api/v1/templates/update/{template_id}":  {
+                                                                 "put":  {
+                                                                             "tags":  [
+                                                                                          "templates"
+                                                                                      ],
+                                                                             "summary":  "Update Template",
+                                                                             "description":  "Update an existing notification template.",
+                                                                             "operationId":  "update_template_api_v1_templates_update__template_id__put",
+                                                                             "parameters":  [
+                                                                                                {
+                                                                                                    "name":  "template_id",
+                                                                                                    "in":  "path",
+                                                                                                    "required":  true,
+                                                                                                    "schema":  {
+                                                                                                                   "type":  "string",
+                                                                                                                   "format":  "uuid",
+                                                                                                                   "title":  "Template Id"
+                                                                                                               }
+                                                                                                }
+                                                                                            ],
+                                                                             "requestBody":  {
+                                                                                                 "required":  true,
+                                                                                                 "content":  {
+                                                                                                                 "application/json":  {
+                                                                                                                                          "schema":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/TemplateUpdate"
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                             }
+                                                                                             },
+                                                                             "responses":  {
+                                                                                               "200":  {
+                                                                                                           "description":  "Successful Response",
+                                                                                                           "content":  {
+                                                                                                                           "application/json":  {
+                                                                                                                                                    "schema":  {
+                                                                                                                                                                   "$ref":  "#/components/schemas/TemplateOut"
+                                                                                                                                                               }
+                                                                                                                                                }
+                                                                                                                       }
+                                                                                                       },
+                                                                                               "422":  {
+                                                                                                           "description":  "Validation Error",
+                                                                                                           "content":  {
+                                                                                                                           "application/json":  {
+                                                                                                                                                    "schema":  {
+                                                                                                                                                                   "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                               }
+                                                                                                                                                }
+                                                                                                                       }
+                                                                                                       }
+                                                                                           }
+                                                                         }
+                                                             },
+                  "/api/v1/templates/delete/{template_id}":  {
+                                                                 "delete":  {
+                                                                                "tags":  [
+                                                                                             "templates"
+                                                                                         ],
+                                                                                "summary":  "Delete Template",
+                                                                                "description":  "Delete a notification template (soft delete by default).",
+                                                                                "operationId":  "delete_template_api_v1_templates_delete__template_id__delete",
+                                                                                "parameters":  [
+                                                                                                   {
+                                                                                                       "name":  "template_id",
+                                                                                                       "in":  "path",
+                                                                                                       "required":  true,
+                                                                                                       "schema":  {
+                                                                                                                      "type":  "string",
+                                                                                                                      "format":  "uuid",
+                                                                                                                      "title":  "Template Id"
+                                                                                                                  }
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "name":  "hard",
+                                                                                                       "in":  "query",
+                                                                                                       "required":  false,
+                                                                                                       "schema":  {
+                                                                                                                      "type":  "boolean",
+                                                                                                                      "description":  "Perform hard delete (permanent)",
+                                                                                                                      "default":  false,
+                                                                                                                      "title":  "Hard"
+                                                                                                                  },
+                                                                                                       "description":  "Perform hard delete (permanent)"
+                                                                                                   }
+                                                                                               ],
+                                                                                "responses":  {
+                                                                                                  "204":  {
+                                                                                                              "description":  "Successful Response"
+                                                                                                          },
+                                                                                                  "422":  {
+                                                                                                              "description":  "Validation Error",
+                                                                                                              "content":  {
+                                                                                                                              "application/json":  {
+                                                                                                                                                       "schema":  {
+                                                                                                                                                                      "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                                  }
+                                                                                                                                                   }
+                                                                                                                          }
+                                                                                                          }
+                                                                                              }
+                                                                            }
+                                                             },
+                  "/":  {
+                            "get":  {
+                                        "summary":  "Root",
+                                        "description":  "Root endpoint",
+                                        "operationId":  "root__get",
+                                        "responses":  {
+                                                          "200":  {
+                                                                      "description":  "Successful Response",
+                                                                      "content":  {
+                                                                                      "application/json":  {
+                                                                                                               "schema":  {
+
+                                                                                                                          }
+                                                                                                           }
+                                                                                  }
+                                                                  }
+                                                      }
+                                    }
+                        },
+                  "/health":  {
+                                  "get":  {
+                                              "summary":  "Health Check",
+                                              "description":  "Health check endpoint",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "TemplateCreate":  {
+                                                              "properties":  {
+                                                                                 "name":  {
+                                                                                              "type":  "string",
+                                                                                              "maxLength":  255,
+                                                                                              "minLength":  1,
+                                                                                              "title":  "Name"
+                                                                                          },
+                                                                                 "channel":  {
+                                                                                                 "type":  "string",
+                                                                                                 "enum":  [
+                                                                                                              "email",
+                                                                                                              "wa",
+                                                                                                              "sms"
+                                                                                                          ],
+                                                                                                 "title":  "Channel"
+                                                                                             },
+                                                                                 "subject":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string",
+                                                                                                                   "maxLength":  512
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Subject"
+                                                                                             },
+                                                                                 "body":  {
+                                                                                              "type":  "string",
+                                                                                              "minLength":  1,
+                                                                                              "title":  "Body"
+                                                                                          },
+                                                                                 "variables":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "additionalProperties":  {
+                                                                                                                                                  "type":  "string"
+                                                                                                                                              },
+                                                                                                                     "type":  "object"
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Variables"
+                                                                                               },
+                                                                                 "metadatas":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "type":  "object"
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Metadatas"
+                                                                                               },
+                                                                                 "is_active":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "type":  "boolean"
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Is Active",
+                                                                                                   "default":  true
+                                                                                               },
+                                                                                 "created_by":  {
+                                                                                                    "anyOf":  [
+                                                                                                                  {
+                                                                                                                      "type":  "string",
+                                                                                                                      "maxLength":  128
+                                                                                                                  },
+                                                                                                                  {
+                                                                                                                      "type":  "null"
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                    "title":  "Created By"
+                                                                                                }
+                                                                             },
+                                                              "type":  "object",
+                                                              "required":  [
+                                                                               "name",
+                                                                               "channel",
+                                                                               "body"
+                                                                           ],
+                                                              "title":  "TemplateCreate"
+                                                          },
+                                       "TemplateList":  {
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "string",
+                                                                                          "format":  "uuid",
+                                                                                          "title":  "Id"
+                                                                                      },
+                                                                               "name":  {
+                                                                                            "type":  "string",
+                                                                                            "title":  "Name"
+                                                                                        },
+                                                                               "channel":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Channel"
+                                                                                           },
+                                                                               "variables":  {
+                                                                                                 "type":  "object",
+                                                                                                 "title":  "Variables"
+                                                                                             },
+                                                                               "is_active":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "title":  "Is Active"
+                                                                                             },
+                                                                               "created_at":  {
+                                                                                                  "type":  "string",
+                                                                                                  "format":  "date-time",
+                                                                                                  "title":  "Created At"
+                                                                                              },
+                                                                               "created_by":  {
+                                                                                                  "type":  "string",
+                                                                                                  "title":  "Created By"
+                                                                                              }
+                                                                           },
+                                                            "type":  "object",
+                                                            "required":  [
+                                                                             "id",
+                                                                             "name",
+                                                                             "channel",
+                                                                             "variables",
+                                                                             "is_active",
+                                                                             "created_at",
+                                                                             "created_by"
+                                                                         ],
+                                                            "title":  "TemplateList"
+                                                        },
+                                       "TemplateOut":  {
+                                                           "properties":  {
+                                                                              "name":  {
+                                                                                           "type":  "string",
+                                                                                           "maxLength":  255,
+                                                                                           "minLength":  1,
+                                                                                           "title":  "Name"
+                                                                                       },
+                                                                              "channel":  {
+                                                                                              "type":  "string",
+                                                                                              "enum":  [
+                                                                                                           "email",
+                                                                                                           "wa",
+                                                                                                           "sms"
+                                                                                                       ],
+                                                                                              "title":  "Channel"
+                                                                                          },
+                                                                              "subject":  {
+                                                                                              "anyOf":  [
+                                                                                                            {
+                                                                                                                "type":  "string",
+                                                                                                                "maxLength":  512
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "type":  "null"
+                                                                                                            }
+                                                                                                        ],
+                                                                                              "title":  "Subject"
+                                                                                          },
+                                                                              "body":  {
+                                                                                           "type":  "string",
+                                                                                           "minLength":  1,
+                                                                                           "title":  "Body"
+                                                                                       },
+                                                                              "variables":  {
+                                                                                                "anyOf":  [
+                                                                                                              {
+                                                                                                                  "additionalProperties":  {
+                                                                                                                                               "type":  "string"
+                                                                                                                                           },
+                                                                                                                  "type":  "object"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "null"
+                                                                                                              }
+                                                                                                          ],
+                                                                                                "title":  "Variables"
+                                                                                            },
+                                                                              "metadatas":  {
+                                                                                                "anyOf":  [
+                                                                                                              {
+                                                                                                                  "type":  "object"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "null"
+                                                                                                              }
+                                                                                                          ],
+                                                                                                "title":  "Metadatas"
+                                                                                            },
+                                                                              "is_active":  {
+                                                                                                "anyOf":  [
+                                                                                                              {
+                                                                                                                  "type":  "boolean"
+                                                                                                              },
+                                                                                                              {
+                                                                                                                  "type":  "null"
+                                                                                                              }
+                                                                                                          ],
+                                                                                                "title":  "Is Active",
+                                                                                                "default":  true
+                                                                                            },
+                                                                              "id":  {
+                                                                                         "type":  "string",
+                                                                                         "format":  "uuid",
+                                                                                         "title":  "Id"
+                                                                                     },
+                                                                              "created_by":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Created By"
+                                                                                             },
+                                                                              "created_at":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "date-time",
+                                                                                                 "title":  "Created At"
+                                                                                             },
+                                                                              "updated_at":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "date-time",
+                                                                                                 "title":  "Updated At"
+                                                                                             },
+                                                                              "deleted_at":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string",
+                                                                                                                   "format":  "date-time"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Deleted At"
+                                                                                             }
+                                                                          },
+                                                           "type":  "object",
+                                                           "required":  [
+                                                                            "name",
+                                                                            "channel",
+                                                                            "body",
+                                                                            "id",
+                                                                            "created_by",
+                                                                            "created_at",
+                                                                            "updated_at"
+                                                                        ],
+                                                           "title":  "TemplateOut"
+                                                       },
+                                       "TemplateUpdate":  {
+                                                              "properties":  {
+                                                                                 "name":  {
+                                                                                              "anyOf":  [
+                                                                                                            {
+                                                                                                                "type":  "string",
+                                                                                                                "maxLength":  255,
+                                                                                                                "minLength":  1
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "type":  "null"
+                                                                                                            }
+                                                                                                        ],
+                                                                                              "title":  "Name"
+                                                                                          },
+                                                                                 "channel":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string",
+                                                                                                                   "enum":  [
+                                                                                                                                "email",
+                                                                                                                                "wa",
+                                                                                                                                "sms"
+                                                                                                                            ]
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Channel"
+                                                                                             },
+                                                                                 "subject":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string",
+                                                                                                                   "maxLength":  512
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Subject"
+                                                                                             },
+                                                                                 "body":  {
+                                                                                              "anyOf":  [
+                                                                                                            {
+                                                                                                                "type":  "string",
+                                                                                                                "minLength":  1
+                                                                                                            },
+                                                                                                            {
+                                                                                                                "type":  "null"
+                                                                                                            }
+                                                                                                        ],
+                                                                                              "title":  "Body"
+                                                                                          },
+                                                                                 "variables":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "additionalProperties":  {
+                                                                                                                                                  "type":  "string"
+                                                                                                                                              },
+                                                                                                                     "type":  "object"
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Variables"
+                                                                                               },
+                                                                                 "metadatas":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "type":  "object"
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Metadatas"
+                                                                                               },
+                                                                                 "is_active":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "type":  "boolean"
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Is Active"
+                                                                                               }
+                                                                             },
+                                                              "type":  "object",
+                                                              "title":  "TemplateUpdate"
+                                                          },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   }
+                   }
+}
